@@ -172,11 +172,9 @@ function cargarCitasPendientes(userId) {
     tbody.innerHTML = ''; // Limpiar la tabla
 
     if (citasUsuario.length === 0) {
-        // Muestra el mensaje de que no hay citas
         citasContainer.style.display = 'none';
         noCitasMessage.style.display = 'block';
     } else {
-        // Oculta el mensaje y muestra la tabla
         citasContainer.style.display = 'block';
         noCitasMessage.style.display = 'none';
         
@@ -187,11 +185,131 @@ function cargarCitasPendientes(userId) {
                 <td>${cita.medico}</td>
                 <td>${cita.fecha} - ${cita.hora}</td>
                 <td>
-                    <button class="btn btn-sm btn-danger" data-cita-index="${index}">Cancelar</button>
+                    <button class="btn btn-sm btn-danger btn-cancelar-cita" data-cita-index="${index}">Cancelar</button>
                 </td>
             `;
         });
-        //agregar lógica para el botón de cancelar
+        
+        // Adjuntar el listener de clic a todos los botones de "Cancelar"
+        document.querySelectorAll('.btn-cancelar-cita').forEach(button => {
+            button.addEventListener('click', handleCancelAppointment);
+        });
+    }
+}
+// Función para manejar la cancelación de una cita
+function handleCancelAppointment(e) {
+    // El índice de la cita a cancelar está guardado en el atributo data-cita-index del botón
+    const citaIndex = e.target.getAttribute('data-cita-index');
+
+    if (!confirm('¿Está seguro de que desea cancelar esta cita? Esta acción no se puede deshacer.')) {
+        return; // Salir si el usuario cancela la confirmación
+    }
+
+    // 1. Obtener la información del usuario actual
+    const userInfoString = localStorage.getItem(LOGGED_IN_USER_KEY);
+    if (!userInfoString) return; 
+    const userInfo = JSON.parse(userInfoString);
+    const userId = userInfo.id;
+    const citasKey = APPOINTMENTS_STORAGE_KEY + userId;
+
+    // 2. Obtener la lista actual de citas del usuario
+    const citasString = localStorage.getItem(citasKey);
+    let citasUsuario = citasString ? JSON.parse(citasString) : [];
+
+    // 3. Eliminar la cita del array usando su índice
+    // El método splice elimina 1 elemento a partir de la posición 'citaIndex'
+    if (citaIndex >= 0 && citaIndex < citasUsuario.length) {
+        // Guardamos el detalle de la cita cancelada para el mensaje
+        const citaCancelada = citasUsuario[citaIndex];
+        
+        citasUsuario.splice(citaIndex, 1); 
+
+        // 4. Guardar la lista actualizada de citas en LocalStorage
+        localStorage.setItem(citasKey, JSON.stringify(citasUsuario));
+
+        // 5. Actualizar la interfaz del usuario (dashboard)
+        cargarCitasPendientes(userId);
+
+        alert(`La cita para ${citaCancelada.especialidad} el ${citaCancelada.fecha} ha sido cancelada con éxito.`);
+    } else {
+        alert('Error al intentar cancelar la cita. Índice no válido.');
+    }
+}
+
+// Función para cargar los diagnósticos y citas pasadas del usuario
+// function cargarHistorialClinico(userInfo) {
+//     // 1. **VERIFICACIÓN CRÍTICA**: Comprueba que el objeto userInfo tenga historialClinico.
+//     if (!userInfo || !userInfo.historialClinico) {
+//         console.error("Error: No se encontró el historial clínico para el usuario logueado.");
+//         return; // Detiene la función si no hay datos
+//     }
+//     const historial = userInfo.historialClinico;
+    function cargarHistorialClinico(userInfo) {
+    if (!userInfo || !userInfo.historialClinico) return;
+
+    const historial = userInfo.historialClinico;
+    // 1. Inyectar Diagnóstico General
+    const diagnosticoDiv = document.getElementById('diagnosticoGeneralDisplay');
+    
+    // 3. **VERIFICACIÓN CRÍTICA**: Comprueba que el elemento HTML exista.
+    if (diagnosticoDiv) {
+        diagnosticoDiv.innerHTML = `**Diagnóstico General:** ${historial.diagnosticoGeneral}<br>
+                                    **Alergias:** ${historial.alergias}`;
+    } else {
+        console.error("Error: Elemento HTML 'diagnosticoGeneralDisplay' no encontrado.");
+    }
+
+    // 2. Inyectar Citas Pasadas
+    const historialList = document.getElementById('historialCitasList');
+    if (historialList) {
+        historialList.innerHTML = ''; // Limpiar lista
+        
+        historial.citasPasadas.forEach((cita, index) => { // Usamos 'cita' como objeto
+            const listItem = document.createElement('li');
+            listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
+            
+            // 🛑 ¡LÍNEA CRÍTICA A REVISAR! 🛑 
+            // Usamos las propiedades específicas del objeto 'cita' (especialidad y fecha)
+            listItem.innerHTML = `
+                ${cita.especialidad} (${cita.fecha}): Revisión con ${cita.medico}.
+                <button class="btn btn-sm btn-primary btn-detalle-cita" 
+                        data-bs-toggle="modal" 
+                        data-bs-target="#detalleCitaModal"
+                        data-cita-index="${index}">Ver Detalles</button>
+            `;
+            // 🛑 FIN DE LA LÍNEA CRÍTICA 🛑
+            
+            historialList.appendChild(listItem);
+        });
+        // Añadir listener para los botones "Ver Detalles"
+        document.querySelectorAll('.btn-detalle-cita').forEach(button => {
+            button.addEventListener('click', mostrarDetalleCita);
+        });
+    }
+}
+
+// En app.js
+
+// Función para mostrar los detalles de la cita en el modal
+function mostrarDetalleCita(e) {
+    const citaIndex = e.target.getAttribute('data-cita-index');
+
+    // 1. Obtener los datos del usuario logueado
+    const userInfoString = localStorage.getItem(LOGGED_IN_USER_KEY);
+    if (!userInfoString) return; 
+    const userInfo = JSON.parse(userInfoString);
+    
+    // 2. Obtener la cita específica
+    const cita = userInfo.historialClinico.citasPasadas[citaIndex];
+
+    if (cita) {
+        // 3. Llenar el modal con la información de la cita
+        document.getElementById('detalleFecha').textContent = cita.fecha;
+        document.getElementById('detalleEspecialidad').textContent = cita.especialidad;
+        document.getElementById('detalleMedico').textContent = cita.medico;
+        document.getElementById('detalleDiagnostico').textContent = cita.diagnostico;
+        
+        // El modal se abre automáticamente gracias a data-bs-toggle/data-bs-target en el HTML
     }
 }
 
@@ -203,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Cargar y mostrar las citas pendientes para el usuario
     if (userInfo) {
         cargarCitasPendientes(userInfo.id);
+        cargarHistorialClinico(userInfo);
     }
     
     // 1. Inicializar las listas desplegables

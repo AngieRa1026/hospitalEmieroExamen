@@ -20,6 +20,9 @@
             border-color: var(--color-secondary);
             color: white;
         }
+        .content-area {
+        min-height: 50vh; /* 50% de la altura de la ventana visible. Ajusta este valor si es necesario */
+        }
     </style>
 </head>
 <body>
@@ -28,46 +31,47 @@
     <div class="container d-flex justify-content-between align-items-center">
         <h3 class="mb-0">🏥 Hospital Emiro Quintero Cañizares</h3>
         <nav>
-            <button class="btn btn-outline-light me-2">Nueva Cita</button>
             <button class="btn btn-light">Salir</button>
         </nav>
     </div>
 </header>
 
-<div class="container my-4">
+<div class="container my-4 content-area">
     <h1 class="mb-4">👋 Bienvenido/a, <span id="userNameDisplay">Usuario</span></h1>
     
     <div class="row">
         
-      <div class="col-lg-8">
-    <div class="col-lg-4 mb-4">
-        <ul class="list-group list-group-flush">
-            <li class="list-group-item">Cédula: <span id="userIdDisplay">N/A</span></li>
-            <li class="list-group-item">Correo: <span id="userEmailDisplay">N/A</span></li>
-            <li class="list-group-item">Teléfono: <span id="userPhoneDisplay">N/A</span></li> 
-            <li class="list-group-item"><button class="btn btn-sm btn-outline-secondary">Actualizar Datos</button></li>
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Cédula: <span id="userIdDisplay">N/A</span></li>
+                    <li class="list-group-item">Correo: <span id="userEmailDisplay">N/A</span></li>
+                    <li class="list-group-item">Teléfono: <span id="userPhoneDisplay">N/A</span></li> 
+                    <li class="list-group-item"><button class="btn btn-sm btn-outline-secondary">Actualizar Datos</button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+<div class="col-lg-8">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pendientes-tab" data-bs-toggle="tab" data-bs-target="#pendientes" type="button" role="tab">Citas Pendientes</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="historial-tab" data-bs-toggle="tab" data-bs-target="#historial" type="button" role="tab">Historial Clínico</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="resultados-tab" data-bs-toggle="tab" data-bs-target="#resultados" type="button" role="tab">Órdenes y Resultados</button>
+            </li>
         </ul>
-    </div>
-    </div>
 
-        <div class="col-lg-8">
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="pendientes-tab" data-bs-toggle="tab" data-bs-target="#pendientes" type="button" role="tab">Citas Pendientes</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="historial-tab" data-bs-toggle="tab" data-bs-target="#historial" type="button" role="tab">Historial Clínico</button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="resultados-tab" data-bs-toggle="tab" data-bs-target="#resultados" type="button" role="tab">Órdenes y Resultados</button>
-                </li>
-            </ul>
-
-           <div class="tab-pane fade show active" id="pendientes" role="tabpanel">
+        <div class="tab-content p-3 border border-top-0 bg-white shadow-sm">
+            
+            <div class="tab-pane fade show active" id="pendientes" role="tabpanel">
                 <h3>Próximas Citas</h3>
-    
+                
                 <div class="alert alert-info text-center" role="alert" id="noCitasMessage">
-                    ¡Aún no tienes citas pendientes! Agenda tu primera cita ahora.
+                    ¡Aún no tienes citas pendientes!     Agenda tu primera cita ahora.
                 </div>
 
                 <div id="citasPendientesContainer" style="display:none;">
@@ -81,7 +85,7 @@
                             </tr>
                         </thead>
                         <tbody id="citasPendientesBody">
-                            </tbody>
+                        </tbody>
                     </table>
                 </div>
 
@@ -89,55 +93,48 @@
                     + Agendar Nueva Cita
                 </button>
             </div>
-
-                <div class="tab-pane fade" id="historial" role="tabpanel">
-                    <h3>Historial de Citas Pasadas</h3>
-                    <div class="alert alert-info">
-                        Diagnóstico General: Hipertensión.
-                    </div>
-                    <ul class="list-group">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            Gastroenterología (15/10/2025)
-                            <button class="btn btn-sm btn-outline-primary">Ver Detalles</button>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            Ortopedia (01/09/2025)
-                            <button class="btn btn-sm btn-outline-primary">Ver Detalles</button>
-                        </li>
-                    </ul>
+                
+            <div class="tab-pane fade" id="historial" role="tabpanel">
+                <h3 class="mt-0">Historial Clínico</h3>
+                <div class="alert alert-info" id="diagnosticoGeneralDisplay">
                 </div>
 
-                <div class="tab-pane fade" id="resultados" role="tabpanel">
-                    <h3>Órdenes y Resultados Médicos</h3>
-                    <table class="table table-bordered">
-                        <thead>
-                            <tr>
-                                <th>Tipo</th>
-                                <th>Descripción</th>
-                                <th>Fecha</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Orden Médica</td>
-                                <td>Exámenes de Laboratorio General</td>
-                                <td>21/11/2025</td>
-                                <td><button class="btn btn-sm btn-outline-success">Descargar PDF</button></td>
-                            </tr>
-                            <tr>
-                                <td>Resultado</td>
-                                <td>Hemograma Completo</td>
-                                <td>25/11/2025</td>
-                                <td><button class="btn btn-sm btn-success">Ver Resultados</button></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h3>Citas Pasadas</h3>
+                <ul class="list-group" id="historialCitasList">
+                </ul>
             </div>
-        </div>
-    </div>
-</div>
+
+            <div class="tab-pane fade" id="resultados" role="tabpanel">
+                <h3 class="mt-0">Órdenes y Resultados Médicos</h3>
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Descripción</th>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Orden Médica</td>
+                            <td>Exámenes de Laboratorio General</td>
+                            <td>21/11/2025</td>
+                            <td><button class="btn btn-sm btn-outline-success">Descargar PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td>Resultado</td>
+                            <td>Hemograma Completo</td>
+                            <td>25/11/2025</td>
+                            <td><button class="btn btn-sm btn-success">Ver Resultados</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+        </div> 
+    </div> 
+
 
 <div class="modal fade" id="agendaModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
@@ -181,15 +178,18 @@
             </div>
 
             <div class="mb-3 border p-3 bg-light rounded">
-                <label class="form-label">**3. Calendario y Disponibilidad:**</label>
+                <label class="form-label">3. Calendario y Disponibilidad:</label>
                 <div class="text-center p-3">
                     <input type="date" class="form-control mb-2" id="appointmentDate" required> 
         
                     <select class="form-select" id="appointmentTime" required> 
-                        <option value="">Seleccione Hora Disponible...</option>
+                        <option value="">Seleccione hora disponible</option>
                         <option>10:00 AM</option>
                         <option>11:30 AM</option>
                         <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                        <option>06:00 PM</option>
                     </select>
                     <small class="text-muted">Los días con disponibilidad se resaltarán al seleccionar la especialidad.</small>
                 </div>
@@ -201,6 +201,30 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="modal fade" id="detalleCitaModal" tabindex="-1" aria-labelledby="detalleCitaModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header header-bg">
+                <h5 class="modal-title" id="detalleCitaModalLabel">📋 Detalle de Cita</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Fecha:</strong> <span id="detalleFecha"></span></p>
+                <p><strong>Especialidad:</strong> <span id="detalleEspecialidad"></span></p>
+                <p><strong>Médico Tratante:</strong> <span id="detalleMedico"></span></p>
+                <hr>
+                <h5>Diagnóstico / Observaciones</h5>
+                <p id="detalleDiagnostico">No hay diagnóstico registrado para esta cita.</p>
+                
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
