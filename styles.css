@@ -1,0 +1,103 @@
+/* styles.css */
+
+/* 1. Definición de Variables de Color para replicar la imagen */
+:root {
+    --color-dark-bg: #111827;       /* Fondo Oscuro casi negro */
+    --color-brand-teal: #20857d;    /* Verde Azulado del Encabezado */
+    --color-tab-active: #06b6d4;    /* Azul Cían para la pestaña activa/Ingresar */
+    --color-card-light: #ffffff;    /* Fondo de la tarjeta (Blanco) */
+    --color-text-dark: #333333;     /* Texto oscuro para la tarjeta */
+    --color-success-btn: #10b981;   /* Verde para el botón de Registrarme */
+}
+
+/* 2. Estilos para el Body (Fondo Oscuro y Centrado) */
+body {
+    background-color: var(--color-dark-bg);
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px; /* Padding para asegurar espacio en móviles */
+}
+
+/* 3. Estilos del Contenedor de Login/Registro */
+.login-container {
+    max-width: 450px;
+    width: 100%; /* Ocupa todo el ancho disponible en el max-width */
+    /* Eliminamos el margin-top: 10vh anterior ya que centramos con flex */
+    margin-top: 0; 
+}
+
+/* 4. Estilos de la Tarjeta (Card) */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+/* 5. Estilos del Encabezado (Header) - Verde Azulado */
+.card-header.header-bg {
+    background-color: var(--color-brand-teal) !important;
+    color: white;
+    font-size: 1.25rem; /* H4 */
+    font-weight: 600;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 1rem;
+}
+
+/* 6. Estilos de las Pestañas (Nav Tabs) */
+.nav-tabs {
+    border-bottom: 2px solid #e5e7eb; /* Separador sutil */
+}
+
+.nav-link {
+    color: var(--color-text-dark); /* Texto oscuro por defecto */
+    font-weight: 500;
+    border: none !important;
+    background-color: transparent !important;
+    padding: 1rem 0.5rem;
+}
+
+/* 7. Estilo de la Pestaña Activa (Azul Cían) */
+.nav-link.active {
+    color: var(--color-tab-active) !important;
+    border-bottom: 3px solid var(--color-tab-active) !important;
+    font-weight: 600;
+    background-color: transparent !important;
+}
+
+/* 8. Estilo del Botón de Ingresar (Azul Cían de la pestaña activa) */
+.btn-primary.header-bg {
+    background-color: var(--color-tab-active) !important;
+    border-color: var(--color-tab-active) !important;
+}
+
+.btn-primary.header-bg:hover {
+    background-color: #0492ab !important; /* Tono un poco más oscuro */
+    border-color: #0492ab !important;
+}
+
+/* 9. Estilo del Botón de Registrarme (Verde Éxito) */
+.btn-success {
+    background-color: var(--color-success-btn) !important;
+    border-color: var(--color-success-btn) !important;
+}
+
+.btn-success:hover {
+    background-color: #0c9c71 !important;
+    border-color: #0c9c71 !important;
+}
+
+/* 10. Estilos de los Campos de Formulario (Inputs) */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    padding: 0.75rem 1rem;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.form-control:focus {
+    border-color: var(--color-tab-active);
+    box-shadow: 0 0 0 0.25rem rgba(6, 182, 212, 0.25); /* Sombra de enfoque azul cían */
+}

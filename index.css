@@ -1,0 +1,158 @@
+/* Variables de Color (Deben ser las mismas que en el login) */
+:root {
+    --color-dark-bg: #111827;       /* Fondo Oscuro casi negro */
+    --color-card-dark: #1f2937;     /* Fondo de Tarjeta/Sección Oscura */
+    --color-brand-teal: #20857d;    /* Verde Azulado del Encabezado */
+    --color-tab-active: #06b6d4;    /* Azul Cían para la pestaña activa */
+    --color-text-light: #f3f4f6;    /* Texto claro para el fondo oscuro */
+    --color-text-dark: #333333;     /* Texto oscuro para la tarjeta */
+    --color-success-btn: #10b981;   /* Verde para agendar */
+}
+
+/* 1. Estilo General del Body (Fondo Oscuro) */
+body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light); /* Texto principal claro */
+    /* Asegurar que no haya centrado de login aquí */
+    display: block; 
+    min-height: auto;
+}
+
+/* 2. Estilo del Encabezado (Header) - Fijo y Verde Azulado */
+header {
+    background-color: var(--color-brand-teal) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    position: sticky; /* Sticky para que quede visible al hacer scroll */
+    top: 0;
+    z-index: 1000; /* Asegura que esté por encima del contenido */
+}
+
+header .btn-light {
+    background-color: white;
+    color: var(--color-brand-teal);
+    font-weight: 600;
+}
+
+/* 3. Estilos del Contenedor Principal */
+.content-area {
+    padding-top: 2rem; /* Espacio debajo del header */
+    min-height: calc(100vh - 80px); /* Altura mínima de la ventana menos el header */
+}
+
+/* 4. Estilos de las Tarjetas de Información (Info del usuario) */
+.card {
+    background-color: var(--color-card-dark);
+    border: 1px solid #374151; /* Borde sutil */
+    border-radius: 12px;
+}
+
+.card .list-group-item {
+    background-color: transparent !important; /* Items de la lista transparentes */
+    color: var(--color-text-light);
+    border-color: #374151;
+}
+
+.card .btn-outline-secondary {
+    color: var(--color-tab-active) !important;
+    border-color: var(--color-tab-active) !important;
+}
+
+/* 5. Estilos de las Pestañas (Nav Tabs) */
+.nav-tabs {
+    border-bottom: 2px solid var(--color-card-dark); /* Borde de las pestañas */
+    background-color: var(--color-card-dark);
+    padding-top: 0.5rem;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.nav-link {
+    color: var(--color-text-light); /* Texto de pestaña inactiva claro */
+    font-weight: 500;
+    border: none !important;
+    border-bottom: 3px solid transparent !important;
+    background-color: transparent !important;
+    margin-right: 5px;
+}
+
+/* Pestaña Activa */
+.nav-link.active {
+    color: var(--color-tab-active) !important; /* Azul Cían */
+    border-bottom: 3px solid var(--color-tab-active) !important;
+    font-weight: 700;
+}
+
+/* 6. Contenido de las Pestañas */
+.tab-content {
+    background-color: var(--color-card-dark) !important;
+    color: var(--color-text-light);
+    border: 1px solid #374151 !important;
+    border-top: none !important;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+/* 7. Alertas/Cajas de Diagnóstico (la caja azul claro que se ve en tu imagen) */
+.alert-info {
+    background-color: rgba(6, 182, 212, 0.15) !important; /* Azul Cían muy claro */
+    color: var(--color-text-light) !important;
+    border-color: rgba(6, 182, 212, 0.5) !important;
+}
+
+/* 8. Botón Agendar (Verde) */
+.btn-agenda {
+    background-color: var(--color-success-btn) !important;
+    border-color: var(--color-success-btn) !important;
+    color: white !important;
+}
+
+.btn-agenda:hover {
+    background-color: #0c9c71 !important;
+    border-color: #0c9c71 !important;
+}
+
+/* 9. Tablas (Para Citas Pendientes) */
+.table {
+    color: var(--color-text-light);
+    border-color: #374151;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255, 255, 255, 0.05); /* Rayas más sutiles */
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 10. Modales (Ventanas emergentes) */
+.modal-content {
+    background-color: var(--color-card-dark);
+    color: var(--color-text-light);
+    border: 1px solid #374151;
+}
+
+.modal-header.header-bg {
+    background-color: var(--color-brand-teal) !important;
+    color: white;
+}
+
+.modal-body .form-control, .modal-body .form-select {
+    background-color: #2b3a4a; /* Campos de input un poco más oscuros */
+    color: var(--color-text-light);
+    border-color: #374151;
+}
+
+.modal-body .form-control-plaintext {
+    color: var(--color-text-light) !important;
+}
+
+/* Botones dentro de modales */
+.modal-footer .btn-primary {
+    background-color: var(--color-tab-active);
+    border-color: var(--color-tab-active);
+}
+.modal-footer .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
