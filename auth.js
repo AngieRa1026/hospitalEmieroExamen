@@ -1,4 +1,4 @@
-// --- HISTORIALES CLÍNICOS SIMULADOS (VERSION DETALLADA) ---
+// HISTORIALES CLÍNICOS SIMULADOS 
 const historialSimulado = [
     {
         diagnosticoGeneral: "Hipertensión Arterial Controlada",
@@ -55,8 +55,6 @@ const historialSimulado = [
         ]
     }
 ];
-
-// ... (El resto de auth.js, incluyendo handleRegister, queda igual)
 
 // Usaremos un índice para rotar y asignar un historial diferente a cada registro
 let historialIndex = 0;

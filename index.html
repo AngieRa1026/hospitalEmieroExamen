@@ -47,7 +47,11 @@
                     <li class="list-group-item">Cédula: <span id="userIdDisplay">N/A</span></li>
                     <li class="list-group-item">Correo: <span id="userEmailDisplay">N/A</span></li>
                     <li class="list-group-item">Teléfono: <span id="userPhoneDisplay">N/A</span></li> 
-                    <li class="list-group-item"><button class="btn btn-sm btn-outline-secondary">Actualizar Datos</button></li>
+                    <li class="list-group-item">
+                        <button class="btn btn-sm btn-outline-secondary" 
+                            data-bs-toggle="modal" 
+                            data-bs-target="#editarDatosModal">Actualizar Datos</button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -59,9 +63,6 @@
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="historial-tab" data-bs-toggle="tab" data-bs-target="#historial" type="button" role="tab">Historial Clínico</button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="resultados-tab" data-bs-toggle="tab" data-bs-target="#resultados" type="button" role="tab">Órdenes y Resultados</button>
             </li>
         </ul>
 
@@ -102,34 +103,6 @@
                 <h3>Citas Pasadas</h3>
                 <ul class="list-group" id="historialCitasList">
                 </ul>
-            </div>
-
-            <div class="tab-pane fade" id="resultados" role="tabpanel">
-                <h3 class="mt-0">Órdenes y Resultados Médicos</h3>
-                <table class="table table-bordered">
-                    <thead>
-                        <tr>
-                            <th>Tipo</th>
-                            <th>Descripción</th>
-                            <th>Fecha</th>
-                            <th>Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Orden Médica</td>
-                            <td>Exámenes de Laboratorio General</td>
-                            <td>21/11/2025</td>
-                            <td><button class="btn btn-sm btn-outline-success">Descargar PDF</button></td>
-                        </tr>
-                        <tr>
-                            <td>Resultado</td>
-                            <td>Hemograma Completo</td>
-                            <td>25/11/2025</td>
-                            <td><button class="btn btn-sm btn-success">Ver Resultados</button></td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
             
         </div> 
@@ -217,8 +190,6 @@
                 <hr>
                 <h5>Diagnóstico / Observaciones</h5>
                 <p id="detalleDiagnostico">No hay diagnóstico registrado para esta cita.</p>
-                
-                
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -226,10 +197,49 @@
         </div>
     </div>
 </div>
+<div class="modal fade" id="editarDatosModal" tabindex="-1" aria-labelledby="editarDatosModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editarDatosModalLabel">Editar Información de Contacto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="updateDatosForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="updateName" class="form-label">Nombre:</label>
+                        <input type="text" class="form-control-plaintext" id="updateName" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label for="updateId" class="form-label">Cédula:</label>
+                        <input type="text" class="form-control-plaintext" id="updateId" disabled>
+                    </div>
+                    
+                    <hr>
+
+                    <div class="mb-3">
+                        <label for="updateEmail" class="form-label">Nuevo Email:</label>
+                        <input type="email" class="form-control" id="updateEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="updatePhone" class="form-label">Nuevo Teléfono:</label>
+                        <input type="text" class="form-control" id="updatePhone" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="app.js"></script> 
+
+
+<script src="./app.js"></script>
 
 </body>
 </html>

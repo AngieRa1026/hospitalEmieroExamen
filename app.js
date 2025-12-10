@@ -3,25 +3,112 @@
 
 const LOGGED_IN_USER_KEY = 'eqc_logged_in_user'; // Clave debe coincidir con auth.js
 const APPOINTMENTS_STORAGE_KEY = 'eqc_appointments_'; // La clave será 'eqc_appointments_ID_USUARIO'
+const REGISTERED_USERS_KEY = 'eqc_registered_users';
 
 // Función para cargar los datos del usuario y mostrarlos en el Dashboard
 function cargarDatosUsuario() {
     const userInfoString = localStorage.getItem(LOGGED_IN_USER_KEY);
     
-    // Si no hay usuario logueado, redirigir a login
     if (!userInfoString) {
         window.location.href = 'login.html';
         return null;
     }
 
-    const userInfo = JSON.parse(userInfoString);
+    let userInfo = JSON.parse(userInfoString);
+    let shouldUpdateUsers = false;
 
-    // Actualizar los placeholders en el HTML
+    
+    if (!userInfo.historialClinico) {
+        userInfo.historialClinico = { citasPasadas: [] };
+        shouldUpdateUsers = true;
+    }
+    if (shouldUpdateUsers) {
+        // A. Actualizar al usuario logueado
+        localStorage.setItem(LOGGED_IN_USER_KEY, JSON.stringify(userInfo));
+
+        // B. Actualizar la lista general de usuarios (para persistencia)
+        const registeredUsersString = localStorage.getItem(REGISTERED_USERS_KEY);
+        if (registeredUsersString) {
+            let registeredUsers = JSON.parse(registeredUsersString);
+            
+            // Buscar y reemplazar el usuario en la lista general
+            const userIndex = registeredUsers.findIndex(u => u.id === userInfo.id);
+            if (userIndex !== -1) {
+                registeredUsers[userIndex] = userInfo;
+                localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(registeredUsers));
+            }
+        }
+    }
+
     document.getElementById('userNameDisplay').textContent = userInfo.name;
     document.getElementById('userIdDisplay').textContent = userInfo.id;
     document.getElementById('userEmailDisplay').textContent = userInfo.email;
     document.getElementById('userPhoneDisplay').textContent = userInfo.phone; 
+    
+    
+    // Esto asegura que el modal muestre la información más reciente al abrirse
+    const modalNameInput = document.getElementById('updateName');
+    const modalIdInput = document.getElementById('updateId');
+    const modalEmailInput = document.getElementById('updateEmail');
+    const modalPhoneInput = document.getElementById('updatePhone');
+    
+    if (modalNameInput) modalNameInput.value = userInfo.name;
+    if (modalIdInput) modalIdInput.value = userInfo.id;
+    // Esto es clave: si el usuario hace clic, ve los datos actuales:
+    if (modalEmailInput) modalEmailInput.value = userInfo.email; 
+    if (modalPhoneInput) modalPhoneInput.value = userInfo.phone; 
+
     return userInfo;
+}
+
+// Función para manejar la actualización de datos
+function handleUpdateDatos(e) {
+    e.preventDefault(); 
+
+    // 1. Capturar los nuevos valores del formulario del modal
+    const newPhone = document.getElementById('updatePhone').value.trim();
+    const newEmail = document.getElementById('updateEmail').value.trim();
+    const userId = document.getElementById('updateId').value; 
+
+    if (!newPhone || !newEmail) {
+        alert("El teléfono y el email no pueden estar vacíos.");
+        return;
+    }
+
+    // 2. Obtener el usuario logueado actual
+    const userInfoString = localStorage.getItem(LOGGED_IN_USER_KEY);
+    if (!userInfoString) return; 
+
+    let userInfo = JSON.parse(userInfoString);
+    
+    // 3. Aplicar los cambios
+    userInfo.phone = newPhone;
+    userInfo.email = newEmail;
+    
+    // 4. Guardar los cambios en Local Storage
+
+    // A. Actualizar al usuario logueado (sesión actual)
+    localStorage.setItem(LOGGED_IN_USER_KEY, JSON.stringify(userInfo));
+
+    // B. Actualizar la lista general de usuarios (persistencia)
+    const registeredUsersString = localStorage.getItem(REGISTERED_USERS_KEY);
+    if (registeredUsersString) {
+        let registeredUsers = JSON.parse(registeredUsersString);
+        
+        const userIndex = registeredUsers.findIndex(u => u.id === userId);
+        if (userIndex !== -1) {
+            registeredUsers[userIndex] = userInfo;
+            localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(registeredUsers));
+        }
+    }
+    
+    // 5. Cerrar el modal y actualizar la vista del Dashboard
+    var modalElement = document.getElementById('editarDatosModal');
+    var modal = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+    modal.hide(); 
+
+    alert('¡Datos actualizados con éxito!');
+    cargarDatosUsuario(); // Sincroniza la información del dashboard
 }
 
 // Función para manejar el cierre de sesión
@@ -30,7 +117,7 @@ function handleLogout() {
     window.location.href = 'login.html';
 }
 
-// ******* DENTRO de la función document.addEventListener('DOMContentLoaded', ...) ******
+// DENTRO de la función document.addEventListener('DOMContentLoaded', ...) 
 document.addEventListener('DOMContentLoaded', () => {
     
     // 1. Cargar datos del usuario logueado (NUEVO)
@@ -43,11 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
         logoutButton.addEventListener('click', handleLogout);
     }
     
-    // ... (Tu lógica existente para inicializar especialidades y forms) ...
-    // inicializarEspecialidades();
-    // actualizarMedicos();
-    // document.getElementById('especialidad').addEventListener('change', actualizarMedicos);
-    // document.getElementById('appointmentForm').addEventListener('submit', manejarEnvioFormulario);
 });
 // --- DATOS SIMULADOS: ESPECIALIDADES Y MÉDICOS ÚNICOS ---
 const medicosPorEspecialidad = {
@@ -237,13 +319,6 @@ function handleCancelAppointment(e) {
 }
 
 // Función para cargar los diagnósticos y citas pasadas del usuario
-// function cargarHistorialClinico(userInfo) {
-//     // 1. **VERIFICACIÓN CRÍTICA**: Comprueba que el objeto userInfo tenga historialClinico.
-//     if (!userInfo || !userInfo.historialClinico) {
-//         console.error("Error: No se encontró el historial clínico para el usuario logueado.");
-//         return; // Detiene la función si no hay datos
-//     }
-//     const historial = userInfo.historialClinico;
     function cargarHistorialClinico(userInfo) {
     if (!userInfo || !userInfo.historialClinico) return;
 
@@ -253,8 +328,8 @@ function handleCancelAppointment(e) {
     
     // 3. **VERIFICACIÓN CRÍTICA**: Comprueba que el elemento HTML exista.
     if (diagnosticoDiv) {
-        diagnosticoDiv.innerHTML = `**Diagnóstico General:** ${historial.diagnosticoGeneral}<br>
-                                    **Alergias:** ${historial.alergias}`;
+        diagnosticoDiv.innerHTML = `Diagnóstico General: ${historial.diagnosticoGeneral}<br>
+                                    Alergias: ${historial.alergias}`;
     } else {
         console.error("Error: Elemento HTML 'diagnosticoGeneralDisplay' no encontrado.");
     }
@@ -268,8 +343,7 @@ function handleCancelAppointment(e) {
             const listItem = document.createElement('li');
             listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
             
-            // 🛑 ¡LÍNEA CRÍTICA A REVISAR! 🛑 
-            // Usamos las propiedades específicas del objeto 'cita' (especialidad y fecha)
+            
             listItem.innerHTML = `
                 ${cita.especialidad} (${cita.fecha}): Revisión con ${cita.medico}.
                 <button class="btn btn-sm btn-primary btn-detalle-cita" 
@@ -277,7 +351,6 @@ function handleCancelAppointment(e) {
                         data-bs-target="#detalleCitaModal"
                         data-cita-index="${index}">Ver Detalles</button>
             `;
-            // 🛑 FIN DE LA LÍNEA CRÍTICA 🛑
             
             historialList.appendChild(listItem);
         });
@@ -287,8 +360,6 @@ function handleCancelAppointment(e) {
         });
     }
 }
-
-// En app.js
 
 // Función para mostrar los detalles de la cita en el modal
 function mostrarDetalleCita(e) {
@@ -311,17 +382,22 @@ function mostrarDetalleCita(e) {
         
         // El modal se abre automáticamente gracias a data-bs-toggle/data-bs-target en el HTML
     }
-}
+}   
 
 // Inicializamos los selectores y listeners al cargar la página
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Cargar datos del usuario logueado
     const userInfo = cargarDatosUsuario();
-
+    const updateForm = document.getElementById('updateDatosForm');
+    if (updateForm) {
+        updateForm.addEventListener('submit', handleUpdateDatos);
+    }
+   
     // 2. Cargar y mostrar las citas pendientes para el usuario
     if (userInfo) {
         cargarCitasPendientes(userInfo.id);
         cargarHistorialClinico(userInfo);
+       
     }
     
     // 1. Inicializar las listas desplegables
